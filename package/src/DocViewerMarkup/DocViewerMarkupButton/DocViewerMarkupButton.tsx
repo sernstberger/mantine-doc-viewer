@@ -24,11 +24,8 @@ export type DocViewerMarkupButtonFactory = Factory<{
  * (control key `markup`), shown once a PDF with the markup extension is loaded
  */
 export const DocViewerMarkupButton = factory<DocViewerMarkupButtonFactory>((_props) => {
-  const { classNames, className, style, styles, vars, ref, onClick, ...others } = useProps(
-    'DocViewerMarkupButton',
-    null,
-    _props
-  );
+  const { classNames, className, style, styles, vars, ref, onClick, onKeyDown, ...others } =
+    useProps('DocViewerMarkupButton', null, _props);
   const { getStyles } = useDocViewerContext();
   const show = useShowControl();
   const controlProps = useControlProps();
@@ -38,7 +35,7 @@ export const DocViewerMarkupButton = factory<DocViewerMarkupButtonFactory>((_pro
     return null;
   }
 
-  const { markup, labels, opened, setOpened } = context;
+  const { markup, labels, opened, setOpened, closeOnEscape } = context;
   const barOpened = opened || markup.tool !== null;
   return (
     <DocViewerTooltip label={labels.markupLabel}>
@@ -54,6 +51,11 @@ export const DocViewerMarkupButton = factory<DocViewerMarkupButtonFactory>((_pro
           barOpened && markup.setTool(null);
           onClick?.(event);
         }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          barOpened && closeOnEscape(event);
+        }}
+        data-mantine-stop-propagation={barOpened || undefined}
       >
         <MarkupIcon />
       </ActionIcon>

@@ -83,6 +83,7 @@ export function MarkupTextInput({
       classNames={{ input: input.className }}
       styles={{ input: { ...input.style, ...getFontStyle(fontSize, color, scale) } }}
       data-editing
+      data-mantine-stop-propagation
     />
   );
 }

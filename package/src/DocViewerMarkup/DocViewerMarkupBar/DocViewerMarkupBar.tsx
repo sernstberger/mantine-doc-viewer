@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { FC, KeyboardEvent } from 'react';
 import {
   ActionIcon,
   BoxProps,
@@ -65,7 +65,7 @@ function logError(error: unknown) {
  * tool is picked; hidden with the `markup` control
  */
 export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) => {
-  const { classNames, className, style, styles, vars, ...others } = useProps(
+  const { classNames, className, style, styles, vars, onKeyDown, ...others } = useProps(
     'DocViewerMarkupBar',
     null,
     _props
@@ -78,11 +78,18 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
     return null;
   }
 
-  const { markup, labels, save, setOpened } = context;
+  const { markup, labels, save, setOpened, closeOnEscape } = context;
   const stylesApiProps = { classNames, styles };
+  const handleKeyDown = (event: KeyboardEvent<any>) => {
+    onKeyDown?.(event);
+    closeOnEscape(event);
+  };
   const control = (pressed?: boolean) => ({
     ...controlProps(pressed),
     ...getStyles('control', stylesApiProps),
+    'data-mantine-stop-propagation': true,
+    // Workaround: an open Tooltip stops Escape before it bubbles to the toolbar
+    onKeyDown: (event: KeyboardEvent) => event.isPropagationStopped() && handleKeyDown(event),
   });
   const empty = markup.marks.length === 0;
 
@@ -93,6 +100,7 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
       aria-label={labels.markupLabel}
       {...getStyles('markupBar', { className, style, classNames, styles })}
       {...others}
+      onKeyDown={handleKeyDown}
     >
       {markup.tools.map((tool) => {
         const ToolIcon = TOOL_ICONS[tool];
@@ -132,6 +140,7 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
         loading={markup.saving}
         {...getStyles('markupSave', stylesApiProps)}
         data-toolbar-toggle
+        data-mantine-stop-propagation
         {...toolbarSoftDisabled(empty, () => save().catch(logError))}
       >
         {labels.saveMarkupLabel}
@@ -142,6 +151,7 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
         size={size.control}
         aria-label={labels.closeMarkupLabel}
         data-toolbar-toggle
+        data-mantine-stop-propagation
         onClick={() => {
           setOpened(false);
           markup.setTool(null);
