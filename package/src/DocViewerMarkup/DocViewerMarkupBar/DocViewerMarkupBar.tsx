@@ -141,7 +141,8 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
         {...getStyles('markupSave', stylesApiProps)}
         data-toolbar-toggle
         data-mantine-stop-propagation
-        {...toolbarSoftDisabled(empty, () => save().catch(logError))}
+        renderRoot={({ disabled: _, ...props }) => <button type="button" {...props} />}
+        {...toolbarSoftDisabled(empty || markup.saving, () => save().catch(logError))}
       >
         {labels.saveMarkupLabel}
       </Button>

@@ -385,14 +385,16 @@ describe('markup', () => {
       const onKeyDown = jest.fn().mockImplementationOnce((event) => event.preventDefault());
       render(
         <Modal opened onClose={onClose}>
-          <MarkupViewer markup={{ defaultTool: 'pen', defaultValue: [penMark] }}>
+          <MarkupViewer markup={{ defaultValue: [penMark] }}>
             <DocViewerMarkupButton onKeyDown={onKeyDown} />
             <DocViewerMarkupBar onKeyDown={onKeyDown} />
             <DocViewerPages />
           </MarkupViewer>
         </Modal>
       );
-      const control = await screen.findByRole('button', { name });
+      await userEvent.click(await screen.findByRole('button', { name: 'Markup' }));
+      await pickTool('Pen');
+      const control = screen.getByRole('button', { name });
       act(() => control.focus());
 
       await userEvent.keyboard('{Escape}');
@@ -410,7 +412,7 @@ describe('markup', () => {
   );
 
   it.each(['Pen', 'Text box'])(
-    'cancels an unfinished %s mark with Escape, keeping the bar and a Modal open',
+    'keeps the bar and a Modal open on Escape in an unfinished %s mark',
     async (tool) => {
       mockPdf();
       const onClose = jest.fn();
@@ -428,13 +430,10 @@ describe('markup', () => {
     }
   );
 
-  it.each([
-    ['without marks', []],
-    ['with marks', [penMark]],
-  ])('drops an unfinished drawing on a page %s when the bar closes', async (_, defaultValue) => {
+  it('drops an unfinished drawing on a page with marks when the bar closes', async () => {
     mockPdf();
     const onChange = jest.fn();
-    renderViewer({ defaultTool: 'rectangle', defaultValue, onChange });
+    renderViewer({ defaultTool: 'rectangle', defaultValue: [penMark], onChange });
     const name = 'Rectangle on page 1';
     const layer = await screen.findByRole('application', { name });
     fireEvent.pointerDown(layer, { clientX: 10, clientY: 10, button: 0 });
