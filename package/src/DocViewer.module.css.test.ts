@@ -55,7 +55,9 @@ describe('DocViewer.module.css', () => {
 
   it('scopes the soft-disabled look to the toolbar buttons and takes the hover and press cues off', () => {
     expect(css).not.toMatch(/^:where\(\[data-soft-disabled\]\)/m);
-    const rule = ruleOf('.control[data-soft-disabled],\n.markupSave[data-soft-disabled]');
+    const rule = ruleOf(
+      '.control[data-soft-disabled],\n.markupSave[data-soft-disabled]:not([data-loading])'
+    );
     expect(rule).toContain('opacity: 0.4');
     expect(rule).toContain('cursor: not-allowed');
     expect(rule).toContain('&:hover,\n  &:active');
