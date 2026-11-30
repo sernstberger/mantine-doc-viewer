@@ -138,3 +138,21 @@ test('Save keeps focus while saving, so Escape closes only the bar and the save 
   expect(await finishSaves(page)).toBe(1);
   await expect(page.getByText('Saved 1 times')).toBeVisible();
 });
+
+test('holding Enter on Save saves once, and another press saves again', async ({ page }) => {
+  const save = await startSave(page);
+  expect(await finishSaves(page)).toBe(1);
+  await expect(page.getByText('Saved 1 times')).toBeVisible();
+  await expect(save).toBeFocused();
+
+  // A second `down` without an `up` is a key repeat
+  await page.keyboard.down('Enter');
+  await nextFrames(page);
+  expect(await finishSaves(page)).toBe(0);
+
+  await page.keyboard.up('Enter');
+  await page.keyboard.press('Enter');
+  await expect(save).toHaveAttribute('data-loading', 'true');
+  expect(await finishSaves(page)).toBe(1);
+  await expect(page.getByText('Saved 2 times')).toBeVisible();
+});

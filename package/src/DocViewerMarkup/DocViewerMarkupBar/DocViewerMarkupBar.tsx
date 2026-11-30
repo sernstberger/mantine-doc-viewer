@@ -142,6 +142,7 @@ export const DocViewerMarkupBar = factory<DocViewerMarkupBarFactory>((_props) =>
         data-toolbar-toggle
         data-mantine-stop-propagation
         renderRoot={({ disabled: _, ...props }) => <button type="button" {...props} />}
+        onKeyDown={(event) => event.key === 'Enter' && event.repeat && event.preventDefault()}
         {...toolbarSoftDisabled(empty || markup.saving, () => save().catch(logError))}
       >
         {labels.saveMarkupLabel}

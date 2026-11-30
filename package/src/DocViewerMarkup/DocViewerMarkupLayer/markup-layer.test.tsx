@@ -328,6 +328,16 @@ describe('markup', () => {
     click.mockRestore();
   });
 
+  it('ignores the repeats of a held Enter on Save, but no other repeats', async () => {
+    mockPdf();
+    renderViewer({ defaultTool: 'pen', defaultValue: [penMark] });
+    const save = await screen.findByRole('button', { name: 'Save' });
+
+    expect(fireEvent.keyDown(save, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(save, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(save, { key: 'Tab', repeat: true })).toBe(true);
+  });
+
   it('logs a save that fails from the bar', async () => {
     const { document: pdf } = mockPdf();
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
