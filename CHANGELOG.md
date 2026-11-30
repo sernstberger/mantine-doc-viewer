@@ -5,8 +5,9 @@
 <!-- next: 0.1.1 -->
 
 - Markup: Escape closes the markup bar, or cancels an unfinished mark, and no longer closes a
-  `Modal` around the viewer. Save keeps focus while saving, so Escape during a save no longer closes
-  the `Modal` and loses the save. A drawing in progress is dropped when the tool is put down.
+  `Modal` around the viewer. Save keeps focus while saving, so Escape from Save during a
+  save no longer closes the `Modal` and loses the save. Holding Enter on Save saves once. A drawing
+  in progress is dropped when the tool is put down.
 - Search: Escape in the search box no longer closes a `Modal` around the viewer.
 
 ## 0.1.0 (2026-11-16)
