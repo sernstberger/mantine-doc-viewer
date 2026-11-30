@@ -428,6 +428,26 @@ describe('markup', () => {
     }
   );
 
+  it.each([
+    ['without marks', []],
+    ['with marks', [penMark]],
+  ])('drops an unfinished drawing on a page %s when the bar closes', async (_, defaultValue) => {
+    mockPdf();
+    const onChange = jest.fn();
+    renderViewer({ defaultTool: 'rectangle', defaultValue, onChange });
+    const name = 'Rectangle on page 1';
+    const layer = await screen.findByRole('application', { name });
+    fireEvent.pointerDown(layer, { clientX: 10, clientY: 10, button: 0 });
+    fireEvent.pointerMove(layer, { clientX: 60, clientY: 60 });
+    await pickTool('Close markup');
+    fireEvent.pointerUp(layer);
+
+    await pickTool('Markup');
+    await pickTool('Rectangle');
+    fireEvent.pointerUp(screen.getByRole('application', { name }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('adds no layer to pages without marks while no tool is picked', async () => {
     mockPdf();
     renderViewer(

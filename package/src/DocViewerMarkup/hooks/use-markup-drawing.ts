@@ -25,6 +25,9 @@ export function useMarkupDrawing({
 }: DrawingInput) {
   const { tool } = markup;
   const [draft, setDraft] = useState<Draft | null>(null);
+  if (draft && !tool) {
+    setDraft(null);
+  }
   const commit = useMarkCommit({ pageNumber, markup, marks });
 
   const getPoint = (event: PointerEvent<HTMLDivElement>) => {
