@@ -1,5 +1,5 @@
 import { Button, Group, Modal, Stack, Text } from '@mantine/core';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { DocViewer, useDocViewer } from '../index';
 import {
   createMarkupExtension,
@@ -88,16 +88,10 @@ export function Composition() {
 export function InModal() {
   const [opened, setOpened] = useState(true);
   const [saved, setSaved] = useState(0);
-  const release = useRef<() => void>(undefined);
 
   return (
     <Modal opened={opened} onClose={() => setOpened(false)} size="xl" title="Contract">
-      <Group gap="xs" mb="sm">
-        <Button size="xs" variant="default" onClick={() => release.current?.()}>
-          Finish
-        </Button>
-        <Text size="sm">Saved {saved} times</Text>
-      </Group>
+      <Text size="sm">Saved {saved} times</Text>
       <DocViewer
         src="/sample.pdf"
         extensions={[
@@ -105,10 +99,7 @@ export function InModal() {
             defaultValue: [
               { type: 'pen', id: 'p', page: 1, color: '#000', width: 2, strokes: [[[10, 10]]] },
             ],
-            onDocumentChange: async () => {
-              await new Promise<void>((resolve) => (release.current = resolve));
-              setSaved((count) => count + 1);
-            },
+            onDocumentChange: () => setSaved((count) => count + 1),
           }),
         ]}
         h={500}
