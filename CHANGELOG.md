@@ -1,8 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-10)
 
-<!-- next: 0.1.1 -->
 
 - Markup: Escape closes the markup bar, or cancels an unfinished mark, and no longer closes a
   `Modal` around the viewer. Save keeps focus while saving, so Escape from Save during a
