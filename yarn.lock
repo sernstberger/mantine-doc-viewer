@@ -2293,24 +2293,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mantine/code-highlight@npm:9.8.0":
-  version: 9.8.0
-  resolution: "@mantine/code-highlight@npm:9.8.0"
+"@mantine/code-highlight@npm:9.9.0":
+  version: 9.9.0
+  resolution: "@mantine/code-highlight@npm:9.9.0"
   dependencies:
     clsx: "npm:^2.1.1"
     diff: "npm:^9.0.0"
   peerDependencies:
-    "@mantine/core": 9.8.0
-    "@mantine/hooks": 9.8.0
+    "@mantine/core": 9.9.0
+    "@mantine/hooks": 9.9.0
     react: ^19.2.0
     react-dom: ^19.2.0
-  checksum: 10c0/2d9dad230a0828a26d33361cee91fcb4b9cc9fdf35b806a04f7a0d3bf294227ca671b16d3dcf3529a3ad56cbd4b397291f6fbb9b8f2388d6e3d3129abd5970b8
+  checksum: 10c0/69faacf1ad32604272b8cc22ecb0aac4df22fc7ca483fe9e5c79be457e3307177a3172ba93621c8912c7e3ec6f26a24901be981e7f61bad0390696172e82c7e6
   languageName: node
   linkType: hard
 
-"@mantine/core@npm:9.8.0":
-  version: 9.8.0
-  resolution: "@mantine/core@npm:9.8.0"
+"@mantine/core@npm:9.9.0":
+  version: 9.9.0
+  resolution: "@mantine/core@npm:9.9.0"
   dependencies:
     "@floating-ui/react": "npm:^0.27.20"
     clsx: "npm:^2.1.1"
@@ -2318,28 +2318,28 @@ __metadata:
     react-remove-scroll: "npm:^2.7.2"
     type-fest: "npm:^5.10.0"
   peerDependencies:
-    "@mantine/hooks": 9.8.0
+    "@mantine/hooks": 9.9.0
     react: ^19.2.0
     react-dom: ^19.2.0
-  checksum: 10c0/3f7738bd71df2e40354d589fb389e1886d7198e5d9302db31ac1f084e911e32b4facbd5f35e75a15241bcea242dcea5b0f99ea5a00586353d13f9423c012795d
+  checksum: 10c0/cdba3fb23578a1524eb13aeb3c494e89b360265a9b40c05e8c34a5b429b4a8737a6a88c62c76448ae9137bee869896f0ab1a4dfe5e2aac700653637389a0df48
   languageName: node
   linkType: hard
 
-"@mantine/hooks@npm:9.8.0":
-  version: 9.8.0
-  resolution: "@mantine/hooks@npm:9.8.0"
+"@mantine/hooks@npm:9.9.0":
+  version: 9.9.0
+  resolution: "@mantine/hooks@npm:9.9.0"
   peerDependencies:
     react: ^19.2.0
-  checksum: 10c0/ba53b359c0564e3bf2c6e3506b538b569620f7459c806d7853a821bb7718594e3a27e1a62e1c35a21f1fe1b33a1c5c77d5604146578cf99eec405b61b29eded4
+  checksum: 10c0/f743d0a2aceac18721265784ec68873e8b2af46e1511f14fc43c7d93f804ddda41dc50353bd20dbda13e0298f13b63681a66f4bba3e3b3687df5eb1d587b39dd
   languageName: node
   linkType: hard
 
-"@mantine/store@npm:9.8.0":
-  version: 9.8.0
-  resolution: "@mantine/store@npm:9.8.0"
+"@mantine/store@npm:9.9.0":
+  version: 9.9.0
+  resolution: "@mantine/store@npm:9.9.0"
   peerDependencies:
     react: ^19.2.0
-  checksum: 10c0/ef84d4c43ee6b4428d8fd484e97bc7ea59fe1dddea2b7c5ece1def4021d92f2e3fa66aa6e4c650b1c205e8fef4ccff0a529b5473a8803579a4fc82e6e279ae04
+  checksum: 10c0/11ce29734c6b89418285059609903c32e860686d81dd9bb6d32c85c946946514b5b0a4dc2f1139818afadcd9fbf763d22bff8b743a5d1ce6c4b1e1377c8fa2ea
   languageName: node
   linkType: hard
 
@@ -8525,9 +8525,9 @@ __metadata:
   resolution: "mantine-doc-viewer-docs@workspace:docs"
   dependencies:
     "@cantoo/pdf-lib": "npm:^2.11.1"
-    "@mantine/code-highlight": "npm:9.8.0"
-    "@mantine/core": "npm:9.8.0"
-    "@mantine/hooks": "npm:9.8.0"
+    "@mantine/code-highlight": "npm:9.9.0"
+    "@mantine/core": "npm:9.9.0"
+    "@mantine/hooks": "npm:9.9.0"
     "@mantinex/demo": "npm:^2.0.0"
     "@mantinex/dev-icons": "npm:^2.0.0"
     "@mantinex/mantine-header": "npm:^2.0.0"
@@ -8574,10 +8574,10 @@ __metadata:
     "@fontsource/manrope": "npm:^5.3.0"
     "@fontsource/source-sans-3": "npm:^5.3.1"
     "@mantine-tests/core": "npm:^2.1.0"
-    "@mantine/code-highlight": "npm:9.8.0"
-    "@mantine/core": "npm:9.8.0"
-    "@mantine/hooks": "npm:9.8.0"
-    "@mantine/store": "npm:9.8.0"
+    "@mantine/code-highlight": "npm:9.9.0"
+    "@mantine/core": "npm:9.9.0"
+    "@mantine/hooks": "npm:9.9.0"
+    "@mantine/store": "npm:9.9.0"
     "@playwright/test": "npm:^1.65.1"
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-replace": "npm:^6.0.2"
@@ -8642,7 +8642,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "mantine-doc-viewer@workspace:package"
   dependencies:
-    "@mantine/store": "npm:9.8.0"
+    "@mantine/store": "npm:9.9.0"
     "@types/react": "npm:^19"
     react: "npm:19.2.4"
   peerDependencies:

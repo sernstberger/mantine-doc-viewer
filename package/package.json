@@ -95,7 +95,7 @@
     }
   },
   "dependencies": {
-    "@mantine/store": "9.8.0"
+    "@mantine/store": "9.9.0"
   },
   "bugs": "https://github.com/sernstberger/mantine-doc-viewer/issues",
   "files": [
