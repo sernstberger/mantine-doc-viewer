@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect } from 'react';
+import { Modal } from '@mantine/core';
 import { createContextContainer, render, screen, tests } from '@mantine-tests/core';
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -115,13 +116,16 @@ describe('mantine-doc-viewer/DocViewerSearch', () => {
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
-  it('finds text, steps through the matches and closes with Escape', async () => {
+  it('finds text, steps through the matches and closes with Escape, before a Modal', async () => {
+    const onClose = jest.fn();
     const [store, actions] = createDocViewer();
     const { container } = render(
-      <LoadedPdfRoot store={store}>
-        <DocViewerSearch />
-        <DocViewerPages />
-      </LoadedPdfRoot>
+      <Modal opened onClose={onClose} withinPortal={false}>
+        <LoadedPdfRoot store={store}>
+          <DocViewerSearch />
+          <DocViewerPages />
+        </LoadedPdfRoot>
+      </Modal>
     );
     await pagesLoaded(container, 3);
     act(() => actions.openSearch('quarter'));
@@ -135,6 +139,7 @@ describe('mantine-doc-viewer/DocViewerSearch', () => {
 
     await userEvent.type(input, '{Escape}');
     expect(store.getState().searchOpened).toBe(false);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('applies classNames to the buttons, the options and the box inside it', () => {

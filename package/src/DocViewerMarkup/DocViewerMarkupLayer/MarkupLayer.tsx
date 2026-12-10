@@ -88,6 +88,7 @@ export function MarkupLayer({
       })}
       data-tool={tool ?? undefined}
       data-page-number={pageNumber}
+      data-mantine-stop-propagation={!!draftMark || undefined}
       ref={keyboard.layerRef}
       {...keyboard.keyboardProps}
       {...handlers}

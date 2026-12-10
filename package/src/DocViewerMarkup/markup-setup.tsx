@@ -1,5 +1,5 @@
 import { useCallbackRef, useIsomorphicEffect } from '@mantine/hooks';
-import { createContext, type ReactNode, use, useMemo, useState } from 'react';
+import { createContext, type KeyboardEvent, type ReactNode, use, useMemo, useState } from 'react';
 import { useDocViewerContext } from '../doc-viewer.context';
 import { updateDocViewerStateAction, type DocViewerStore } from '../doc-viewer.store';
 import { useDocViewerExtensionOptions } from '../DocViewerRoot/extensions-context';
@@ -27,6 +27,9 @@ export interface MarkupContextValue {
   /** Whether the markup bar is open; it is also open while a tool is picked */
   opened: boolean;
   setOpened: (opened: boolean) => void;
+
+  /** Closes the bar on Escape, unless an earlier handler prevented it */
+  closeOnEscape: (event: KeyboardEvent) => void;
 
   /** Ref of the markup button: focus goes back to it when the bar closes */
   markupRef: (node: HTMLElement | null) => void;
@@ -82,6 +85,14 @@ export function MarkupSetup({ children }: { children: ReactNode }) {
     ready ? session.view.scrollRoot : null
   );
 
+  const closeOnEscape = useCallbackRef((event: KeyboardEvent) => {
+    if (event.key === 'Escape' && !event.defaultPrevented) {
+      event.preventDefault();
+      setOpened(false);
+      markup.setTool(null);
+    }
+  });
+
   const save = useCallbackRef(async () => {
     const document = session.loaded.document;
     if (!document || markup.marks.length === 0) {
@@ -106,8 +117,8 @@ export function MarkupSetup({ children }: { children: ReactNode }) {
   const { layer, marksByPage } = markup;
   const layerValue = useMemo(() => ({ store, layer, marksByPage }), [store, layer, marksByPage]);
   const value = useMemo(
-    () => ({ markup, labels, ready, opened, setOpened, markupRef, save }),
-    [markup, labels, ready, opened, markupRef, save]
+    () => ({ markup, labels, ready, opened, setOpened, closeOnEscape, markupRef, save }),
+    [markup, labels, ready, opened, closeOnEscape, markupRef, save]
   );
 
   return (

@@ -90,3 +90,69 @@ test('the current page is the one tab stop, and Page Down moves to the next page
   const focused = await page.evaluate(() => document.activeElement?.getAttribute('role'));
   expect(focused).not.toBe('application');
 });
+
+/** Starts a save with Enter held down. Each save waits in pdf.js until `finishSaves` */
+async function startSave(page: Page) {
+  await page.addInitScript(() => {
+    const held: Array<() => void> = [];
+    const post = Worker.prototype.postMessage as (...args: any[]) => void;
+    Worker.prototype.postMessage = function postMessage(this: Worker, ...args: any[]) {
+      const send = () => post.apply(this, args);
+      args[0]?.action === 'SaveDocument' ? held.push(send) : send();
+    };
+    Object.assign(window, { held });
+  });
+  await openPdf(page, 'docviewermarkup--in-modal');
+  await page.getByRole('button', { name: 'Markup' }).focus();
+  await page.keyboard.press('Enter');
+  const save = page.getByRole('button', { name: 'Save', exact: true });
+  await save.focus();
+  await page.keyboard.down('Enter');
+  await expect(save).toHaveAttribute('data-loading', 'true');
+  return save;
+}
+
+/** Lets the waiting saves finish, and returns how many there were */
+const finishSaves = (page: Page) =>
+  page.evaluate(() => (window as any).held.splice(0).map((send: () => void) => send()).length);
+
+/** A browser drops focus from a disabled button, and handles a key, by a later frame */
+const nextFrames = (page: Page) =>
+  page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  );
+
+test('Save keeps focus while saving, so Escape closes only the bar and the save finishes', async ({
+  page,
+}) => {
+  const save = await startSave(page);
+  await page.keyboard.up('Enter');
+  await nextFrames(page);
+  await expect(save).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('toolbar', { name: 'Markup' })).toBeHidden();
+  await expect(page.getByRole('dialog', { name: 'Contract' })).toBeVisible();
+
+  expect(await finishSaves(page)).toBe(1);
+  await expect(page.getByText('Saved 1 times')).toBeVisible();
+});
+
+test('holding Enter on Save saves once, and another press saves again', async ({ page }) => {
+  const save = await startSave(page);
+  expect(await finishSaves(page)).toBe(1);
+  await expect(page.getByText('Saved 1 times')).toBeVisible();
+  await expect(save).toBeFocused();
+
+  // A second `down` without an `up` is a key repeat
+  await page.keyboard.down('Enter');
+  await nextFrames(page);
+  expect(await finishSaves(page)).toBe(0);
+
+  await page.keyboard.up('Enter');
+  await page.keyboard.press('Enter');
+  await expect(save).toHaveAttribute('data-loading', 'true');
+  expect(await finishSaves(page)).toBe(1);
+  await expect(page.getByText('Saved 2 times')).toBeVisible();
+});

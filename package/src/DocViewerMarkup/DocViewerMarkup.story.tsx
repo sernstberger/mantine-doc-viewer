@@ -1,4 +1,4 @@
-import { Button, Group, Stack, Text } from '@mantine/core';
+import { Button, Group, Modal, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 import { DocViewer, useDocViewer } from '../index';
 import {
@@ -82,5 +82,28 @@ export function Composition() {
         </DocViewer.Main>
       </DocViewer.Root>
     </div>
+  );
+}
+
+export function InModal() {
+  const [opened, setOpened] = useState(true);
+  const [saved, setSaved] = useState(0);
+
+  return (
+    <Modal opened={opened} onClose={() => setOpened(false)} size="xl" title="Contract">
+      <Text size="sm">Saved {saved} times</Text>
+      <DocViewer
+        src="/sample.pdf"
+        extensions={[
+          createMarkupExtension({
+            defaultValue: [
+              { type: 'pen', id: 'p', page: 1, color: '#000', width: 2, strokes: [[[10, 10]]] },
+            ],
+            onDocumentChange: () => setSaved((count) => count + 1),
+          }),
+        ]}
+        h={500}
+      />
+    </Modal>
   );
 }

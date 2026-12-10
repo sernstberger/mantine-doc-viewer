@@ -157,6 +157,7 @@ export function PdfSearchBar(props: PdfSearchBarProps) {
         value={query}
         onChange={(event) => onQueryChange(event.currentTarget.value)}
         onKeyDown={handleKeyDown}
+        data-mantine-stop-propagation
         {...getStyles('searchInput')}
       />
       <SearchOptionToggles options={props.options} onOptionsChange={props.onOptionsChange} />

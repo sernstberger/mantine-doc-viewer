@@ -1,8 +1,12 @@
+import { Modal } from '@mantine/core';
 import { render, screen } from '@mantine-tests/core';
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getDocument, mockPdf } from '../../../../test-utils/mock-pdf';
 import { createDocViewer } from '../../doc-viewer.store';
+import { DocViewerPages } from '../../DocViewerPages/DocViewerPages';
+import { DocViewerMarkupBar } from '../DocViewerMarkupBar/DocViewerMarkupBar';
+import { DocViewerMarkupButton } from '../DocViewerMarkupButton/DocViewerMarkupButton';
 import { saveMarkup, setMarkupTool } from '../markup-actions';
 import type { DocViewerMarkupOptions } from '../markup-extension';
 import { MarkupViewer, type MarkupViewerProps } from '../test-utils';
@@ -31,6 +35,15 @@ function draw(layer: HTMLElement, points: [number, number][], options: { button?
 async function pickTool(name: string) {
   await userEvent.click(screen.getByRole('button', { name }));
 }
+
+const penMark: DocViewerMark = {
+  type: 'pen',
+  id: 'p',
+  page: 1,
+  color: '#000',
+  width: 1,
+  strokes: [[[1, 1]]],
+};
 
 describe('markup', () => {
   beforeEach(() => getDocument.mockReset());
@@ -315,6 +328,16 @@ describe('markup', () => {
     click.mockRestore();
   });
 
+  it('ignores the repeats of a held Enter on Save, but no other repeats', async () => {
+    mockPdf();
+    renderViewer({ defaultTool: 'pen', defaultValue: [penMark] });
+    const save = await screen.findByRole('button', { name: 'Save' });
+
+    expect(fireEvent.keyDown(save, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(save, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(save, { key: 'Tab', repeat: true })).toBe(true);
+  });
+
   it('logs a save that fails from the bar', async () => {
     const { document: pdf } = mockPdf();
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -362,6 +385,76 @@ describe('markup', () => {
     expect(onMarkupToolChange).toHaveBeenLastCalledWith(null);
     expect(screen.queryByRole('toolbar', { name: 'Markup' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Markup' })).toHaveFocus();
+  });
+
+  it.each(['Markup', 'Pen', 'Undo', 'Save', 'Close markup'])(
+    'closes the bar with Escape from %s unless the app prevents it, and only then a Modal',
+    async (name) => {
+      mockPdf();
+      const onClose = jest.fn();
+      const onKeyDown = jest.fn().mockImplementationOnce((event) => event.preventDefault());
+      render(
+        <Modal opened onClose={onClose}>
+          <MarkupViewer markup={{ defaultValue: [penMark] }}>
+            <DocViewerMarkupButton onKeyDown={onKeyDown} />
+            <DocViewerMarkupBar onKeyDown={onKeyDown} />
+            <DocViewerPages />
+          </MarkupViewer>
+        </Modal>
+      );
+      await userEvent.click(await screen.findByRole('button', { name: 'Markup' }));
+      await pickTool('Pen');
+      const control = screen.getByRole('button', { name });
+      act(() => control.focus());
+
+      await userEvent.keyboard('{Escape}');
+      expect(screen.getByRole('toolbar', { name: 'Markup' })).toBeInTheDocument();
+
+      await userEvent.keyboard('{Escape}');
+      expect(screen.queryByRole('toolbar', { name: 'Markup' })).toBeNull();
+      expect(screen.getByRole('button', { name: 'Markup' })).toHaveFocus();
+      expect(screen.getByRole('list', { name: 'Page 1: 1 mark' })).toBeInTheDocument();
+      expect(onClose).not.toHaveBeenCalled();
+
+      await userEvent.keyboard('{Escape}');
+      expect(onClose).toHaveBeenCalledTimes(1);
+    }
+  );
+
+  it.each(['Pen', 'Text box'])(
+    'keeps the bar and a Modal open on Escape in an unfinished %s mark',
+    async (tool) => {
+      mockPdf();
+      const onClose = jest.fn();
+      render(
+        <Modal opened onClose={onClose}>
+          <MarkupViewer markup={{ defaultTool: tool === 'Pen' ? 'pen' : 'text' }} />
+        </Modal>
+      );
+      const layer = await screen.findByRole('application', { name: `${tool} on page 1` });
+      act(() => layer.focus());
+
+      await userEvent.keyboard('{Enter}{Escape}');
+      expect(onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('toolbar', { name: 'Markup' })).toBeInTheDocument();
+    }
+  );
+
+  it('drops an unfinished drawing on a page with marks when the bar closes', async () => {
+    mockPdf();
+    const onChange = jest.fn();
+    renderViewer({ defaultTool: 'rectangle', defaultValue: [penMark], onChange });
+    const name = 'Rectangle on page 1';
+    const layer = await screen.findByRole('application', { name });
+    fireEvent.pointerDown(layer, { clientX: 10, clientY: 10, button: 0 });
+    fireEvent.pointerMove(layer, { clientX: 60, clientY: 60 });
+    await pickTool('Close markup');
+    fireEvent.pointerUp(layer);
+
+    await pickTool('Markup');
+    await pickTool('Rectangle');
+    fireEvent.pointerUp(screen.getByRole('application', { name }));
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('adds no layer to pages without marks while no tool is picked', async () => {

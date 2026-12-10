@@ -882,7 +882,7 @@
 }
 
 .control[data-soft-disabled],
-.markupSave[data-soft-disabled] {
+.markupSave[data-soft-disabled]:not([data-loading]) {
   opacity: 0.4;
   cursor: not-allowed;
 
