@@ -57,7 +57,7 @@
     "@mantine-tests/core": "^2.1.0",
     "@mantine/code-highlight": "9.9.0",
     "@mantine/core": "9.9.0",
-    "@mantine/hooks": "9.9.0",
+    "@mantine/hooks": "9.9.1",
     "@mantine/store": "9.9.0",
     "@playwright/test": "^1.65.1",
     "@rollup/plugin-node-resolve": "^16.0.3",

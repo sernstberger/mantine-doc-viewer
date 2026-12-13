@@ -2325,12 +2325,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mantine/hooks@npm:9.9.0":
-  version: 9.9.0
-  resolution: "@mantine/hooks@npm:9.9.0"
+"@mantine/hooks@npm:9.9.1":
+  version: 9.9.1
+  resolution: "@mantine/hooks@npm:9.9.1"
   peerDependencies:
     react: ^19.2.0
-  checksum: 10c0/f743d0a2aceac18721265784ec68873e8b2af46e1511f14fc43c7d93f804ddda41dc50353bd20dbda13e0298f13b63681a66f4bba3e3b3687df5eb1d587b39dd
+    react-dom: ^19.2.0
+  checksum: 10c0/cca1bcaa9e0c472e4cbe33630340b06f3bb654d918182821a007cd438f15d3e51362d678380e5499ae4da26bd9f8d5584491a147fbe8406186377bcb12781a96
   languageName: node
   linkType: hard
 
@@ -8527,7 +8528,7 @@ __metadata:
     "@cantoo/pdf-lib": "npm:^2.11.1"
     "@mantine/code-highlight": "npm:9.9.0"
     "@mantine/core": "npm:9.9.0"
-    "@mantine/hooks": "npm:9.9.0"
+    "@mantine/hooks": "npm:9.9.1"
     "@mantinex/demo": "npm:^2.0.0"
     "@mantinex/dev-icons": "npm:^2.0.0"
     "@mantinex/mantine-header": "npm:^2.0.0"
@@ -8576,7 +8577,7 @@ __metadata:
     "@mantine-tests/core": "npm:^2.1.0"
     "@mantine/code-highlight": "npm:9.9.0"
     "@mantine/core": "npm:9.9.0"
-    "@mantine/hooks": "npm:9.9.0"
+    "@mantine/hooks": "npm:9.9.1"
     "@mantine/store": "npm:9.9.0"
     "@playwright/test": "npm:^1.65.1"
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
