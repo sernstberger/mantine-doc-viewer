@@ -1461,10 +1461,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/barlow-condensed@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource/barlow-condensed@npm:5.3.0"
-  checksum: 10c0/0b2a913cc5e75ca66cdeddbc5304be3fff5dbb374f70e82cdf515f4fec32871bb5dd50e16fe3faf2bc2f656b387be475dd95d039463a035b583209d625c94643
+"@fontsource/barlow-condensed@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/barlow-condensed@npm:5.3.1"
+  checksum: 10c0/9df5f204d8b349cd4bccbc0820248f5bc6e44d0ec0700c7bc5dc0cb269e0b48e078552f7ee1b7298af780b8bd285e4b4df81b312d3a2d37cd8ae0469024b1323
   languageName: node
   linkType: hard
 
@@ -8563,7 +8563,7 @@ __metadata:
     "@arethetypeswrong/cli": "npm:^0.18.5"
     "@cantoo/pdf-lib": "npm:^2.11.1"
     "@fontsource/barlow": "npm:^5.3.0"
-    "@fontsource/barlow-condensed": "npm:^5.3.0"
+    "@fontsource/barlow-condensed": "npm:^5.3.1"
     "@fontsource/cormorant-garamond": "npm:^5.3.0"
     "@fontsource/figtree": "npm:^5.3.0"
     "@fontsource/ibm-plex-mono": "npm:^5.3.0"
